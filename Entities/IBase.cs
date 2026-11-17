@@ -1,9 +1,7 @@
-namespace burgers.Entities
+namespace burgers.Entities;
+
+public interface IBase
 {
-    public interface IBase
-    {
-        int Id { get; set; }
-        int Price { get; set; }
-        string Name { get; set; }
-    }
+    int Price { get; set; }
+    string Name { get; set; }
 }
