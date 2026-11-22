@@ -12,25 +12,45 @@ while (true)
     if (choice == 0)
         OrderService.ViewOrders(orders);
     else if (choice == 1)
-        orders.Add(NewOrder(orders.Count + 1));
+    {
+        Order? order = NewOrder(orders.Count + 1);
+        if (order != null)
+            orders.Add(order);
+    }
     else
         break;
 }
 
-Order NewOrder(int number)
+Order? NewOrder(int number)
 {
     OrderBuilder builder = new OrderBuilder($"Table {number}");
     Console.WriteLine($"New order: Table {number}");
 
-    Console.WriteLine("What would you like?");
-    int choice = InputService.GetInput(new List<string> { "Drink", "Burger" });
+    while (true)
+    {
+        Console.WriteLine("What would you like?");
+        int choice = InputService.GetInput(new List<string> { "Drink", "Burger" });
 
-    if (choice == 0)
-        AddDrink(builder);
-    else if (choice == 1)
-        AddBurger(builder);
+        if (choice == 0)
+            AddDrink(builder);
+        else if (choice == 1)
+            AddBurger(builder);
+        else if (choice == 2)
+            break;
+        else
+        {
+            Console.WriteLine("Order cancelled.");
+            return null;
+        }
+    }
 
     Order order = builder.Build();
+    if (order.Items.Count == 0)
+    {
+        Console.WriteLine("Order has no items, nothing was placed.");
+        return null;
+    }
+
     Console.WriteLine($"Order {order.Name} placed with {order.Items.Count} items, total {order.Price}, State: {order.State}");
     return order;
 }
