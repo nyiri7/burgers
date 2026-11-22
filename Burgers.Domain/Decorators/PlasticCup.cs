@@ -1,4 +1,4 @@
-namespace burgers.Entities;
+namespace Burgers.Domain.Drinks;
 
 public class PlasticCup : DrinkDecorator
 {

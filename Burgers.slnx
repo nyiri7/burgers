@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Burgers.Console/Burgers.Console.csproj" />
+  <Project Path="Burgers.Domain/Burgers.Domain.csproj" />
+</Solution>

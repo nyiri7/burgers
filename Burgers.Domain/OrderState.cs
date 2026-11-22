@@ -1,3 +1,5 @@
+namespace Burgers.Domain.Orders;
+
 public abstract class OrderState
 {
     public abstract string Name { get; }

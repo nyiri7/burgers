@@ -1,4 +1,4 @@
-using burgers.Entities;
+namespace Burgers.Domain.Orders;
 
 public class Order : IBase
 {

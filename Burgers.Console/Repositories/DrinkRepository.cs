@@ -1,5 +1,6 @@
-namespace burgers.Repositories;
-using burgers.Entities;
+namespace Burgers.Console.Repositories;
+using Burgers.Domain;
+using Burgers.Domain.Drinks;
 
 public class DrinkRepository
 {

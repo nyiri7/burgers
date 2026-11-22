@@ -1,6 +1,9 @@
-using burgers.Entities;
-using burgers.Repositories;
-using burgers.Services;
+using Burgers.Console.Repositories;
+using Burgers.Console.Services;
+using Burgers.Domain;
+using Burgers.Domain.Orders;
+using Burgers.Domain.Burgers;
+using Burgers.Domain.Drinks;
 
 List<Order> orders = new List<Order>();
 
