@@ -1,4 +1,4 @@
-namespace Burgers.Domain.Drink;
+namespace Burgers.Domain.Drinks;
 
 public class Straw : DrinkDecorator
 {

@@ -1,4 +1,6 @@
-class BurgerBuilder
+namespace Burgers.Domain.Burgers;
+
+public class BurgerBuilder
 {
     private readonly Burger burger;
 

@@ -1,4 +1,4 @@
-namespace Burgers.Domain.Burger;
+namespace Burgers.Domain.Burgers;
 
 public class BurgerLayer : IBase
 {

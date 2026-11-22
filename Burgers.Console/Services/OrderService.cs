@@ -1,5 +1,7 @@
-namespace burgers.Services;
-using burgers.Entities;
+namespace Burgers.Console.Services;
+using Burgers.Domain;
+using Burgers.Domain.Orders;
+using Console = System.Console;
 
 public static class OrderService
 {

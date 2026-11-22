@@ -1,3 +1,4 @@
+namespace Burgers.Domain.Orders;
 
 public class Order : IBase
 {

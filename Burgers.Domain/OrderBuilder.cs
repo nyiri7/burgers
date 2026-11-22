@@ -1,5 +1,6 @@
+namespace Burgers.Domain.Orders;
 
-class OrderBuilder
+public class OrderBuilder
 {
     private readonly Order order;
 

@@ -1,4 +1,5 @@
-namespace burgers.Repositories;
+namespace Burgers.Console.Repositories;
+using Burgers.Domain.Burgers;
 
 public class LayerRepository
 {

@@ -1,4 +1,6 @@
-using burgers.Entities;
+namespace Burgers.Console.Services;
+using Burgers.Domain;
+using Console = System.Console;
 
 public static class InputService
 {
