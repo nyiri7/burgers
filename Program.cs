@@ -62,7 +62,12 @@ void AddDrink(OrderBuilder order)
 
     Console.WriteLine("Choose a drink:");
     int drinkChoice = InputService.GetInput(drinks);
-    if (drinkChoice >= drinks.Count)
+    if (drinkChoice == drinks.Count)
+    {
+        Console.WriteLine("No drink chosen.");
+        return;
+    }
+    if (drinkChoice == drinks.Count + 1)
     {
         Console.WriteLine("Drink cancelled.");
         return;
@@ -70,23 +75,26 @@ void AddDrink(OrderBuilder order)
 
     IBase drink = drinks[drinkChoice];
 
-    bool? straw = InputService.AskYesNo("Do you want a straw?");
-    if (straw == null)
+    int straw = InputService.AskYesNo("Do you want a straw?");
+    if (straw == 3)
     {
         Console.WriteLine("Drink cancelled.");
         return;
     }
-    if (straw == true)
+    if (straw == 0)
         drink = new Straw(drink);
 
-    bool? cup = InputService.AskYesNo("Do you want a plastic cup?");
-    if (cup == null)
+    if (straw != 2)
     {
-        Console.WriteLine("Drink cancelled.");
-        return;
+        int cup = InputService.AskYesNo("Do you want a plastic cup?");
+        if (cup == 3)
+        {
+            Console.WriteLine("Drink cancelled.");
+            return;
+        }
+        if (cup == 0)
+            drink = new PlasticCup(drink);
     }
-    if (cup == true)
-        drink = new PlasticCup(drink);
 
     order.Add(drink);
     Console.WriteLine($"Added drink: {drink.Name} ({drink.Price})");
@@ -104,7 +112,12 @@ void AddBurger(OrderBuilder order)
 
     Console.WriteLine("Choose a bun:");
     int bunChoice = InputService.GetInput(buns.ToList<IBase>());
-    if (bunChoice == bunCancel || bunChoice == bunDone)
+    if (bunChoice == bunDone)
+    {
+        Console.WriteLine("No bun chosen.");
+        return;
+    }
+    if (bunChoice == bunCancel)
     {
         Console.WriteLine("Burger cancelled.");
         return;
@@ -137,5 +150,6 @@ void AddBurger(OrderBuilder order)
 
     Burger burger = builder.Build();
     order.Add(burger);
-    Console.WriteLine($"Added burger: {bun.Name} bun, {string.Join(", ", added)} ({burger.Price})");
+    string layersText = added.Count > 0 ? $", {string.Join(", ", added)}" : "";
+    Console.WriteLine($"Added burger: {bun.Name} bun{layersText} ({burger.Price})");
 }
