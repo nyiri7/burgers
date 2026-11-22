@@ -8,30 +8,13 @@ public static class OrderService
         Order order = new OrderBuilder($"Table {number}").Build();
         Console.WriteLine($"New order: {order.Name}, State: {order.State}");
 
-        while (true)
-        {
-            Console.WriteLine("What would you like?");
-            Console.WriteLine("1 - Drink");
-            Console.WriteLine("2 - Burger");
-            Console.WriteLine("3 - Done");
-            Console.Write("Choice: ");
+        Console.WriteLine("What would you like?");
+        int choice = InputService.GetInput(new List<string> { "Drink", "Burger" });
 
-            string? choice = Console.ReadLine()?.Trim();
-
-            if (choice == "1")
-            {
-                AddDrink(order);
-                break;
-            }
-            if (choice == "2")
-            {
-                AddBurger(order);
-                break;
-            }
-            if (choice == "3")
-                break;
-            Console.WriteLine("Please enter 1, 2, or 3.");
-        }
+        if (choice == 0)
+            AddDrink(order);
+        else if (choice == 1)
+            BurgerService.AddBurger(order);
 
         Console.WriteLine($"Total: {order.Price}");
 
@@ -46,9 +29,6 @@ public static class OrderService
     }
     private static void AddDrink(Order order) =>
         throw new NotImplementedException("Ordering a drink is not implemented yet.");
-
-    private static void AddBurger(Order order) =>
-        throw new NotImplementedException("Ordering a burger is not implemented yet.");
 
     public static void ViewOrders(List<Order> orders)
     {

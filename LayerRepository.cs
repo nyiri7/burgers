@@ -2,32 +2,32 @@ namespace burgers.Repositories;
 
 public class LayerRepository
 {
-    private readonly Dictionary<string, int> layers = new Dictionary<string, int>
+    private readonly List<BurgerLayer> layers = new List<BurgerLayer>
     {
-        { "beef patty", 900 },
-        { "chicken patty", 800 },
-        { "veggie patty", 700 },
-        { "cheddar", 200 },
-        { "swiss", 250 },
-        { "lettuce", 100 },
-        { "tomato", 150 },
-        { "onion", 100 },
-        { "pickles", 120 }
+        new BurgerLayer("beef patty", 900, LayerType.General),
+        new BurgerLayer("chicken patty", 800, LayerType.General),
+        new BurgerLayer("veggie patty", 700, LayerType.General),
+        new BurgerLayer("cheddar", 200, LayerType.General),
+        new BurgerLayer("swiss", 250, LayerType.General),
+        new BurgerLayer("lettuce", 100, LayerType.General),
+        new BurgerLayer("tomato", 150, LayerType.General),
+        new BurgerLayer("onion", 100, LayerType.General),
+        new BurgerLayer("pickles", 120, LayerType.General)
     };
 
-    private readonly Dictionary<string, int> buns = new Dictionary<string, int>
+    private readonly List<BurgerLayer> buns = new List<BurgerLayer>
     {
-        { "nature", 300 },
-        { "sesame", 400 },
+        new BurgerLayer("nature", 300, LayerType.Bun),
+        new BurgerLayer("sesame", 400, LayerType.Bun),
     };
 
 
-    public Dictionary<string, int> GetLayers()
+    public List<BurgerLayer> GetLayers()
     {
         return layers;
     }
 
-    public Dictionary<string, int> GetBuns()
+    public List<BurgerLayer> GetBuns()
     {
         return buns;
     }

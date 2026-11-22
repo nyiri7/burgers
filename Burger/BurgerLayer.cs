@@ -1,4 +1,6 @@
-public class BurgerLayer
+using burgers.Entities;
+
+public class BurgerLayer : IBase
 {
     public string Name { get; set; }
     public int Price { get; set; }

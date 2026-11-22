@@ -6,23 +6,12 @@ List<Order> orders = new List<Order>();
 while (true)
 {
     Console.WriteLine();
-    Console.WriteLine("1 - Orders");
-    Console.WriteLine("2 - New order");
-    Console.WriteLine("0 - Exit");
-    Console.Write("Choice: ");
+    int choice = InputService.GetInput(new List<string> { "Orders", "New order" });
 
-    string? choice = Console.ReadLine()?.Trim();
-
-    if (choice == "1")
+    if (choice == 0)
         OrderService.ViewOrders(orders);
-    else if (choice == "2")
+    else if (choice == 1)
         orders.Add(OrderService.MakeOrder(orders.Count + 1));
-    else if (choice == "0" || choice == null)
-        break;
     else
-        Console.WriteLine("Please enter 1 or 2.");
+        break;
 }
-
-
-
-
