@@ -8,18 +8,30 @@ public static class OrderService
         Order order = new OrderBuilder($"Table {number}").Build();
         Console.WriteLine($"New order: {order.Name}, State: {order.State}");
 
-        IBase drink = new PlasticCup(new Straw(new Ice(new Drink("Cola", 400))));
-        order.Items.Add(drink);
-        Console.WriteLine($"Added drink: {drink.Name} ({drink.Price})");
+        while (true)
+        {
+            Console.WriteLine("What would you like?");
+            Console.WriteLine("1 - Drink");
+            Console.WriteLine("2 - Burger");
+            Console.WriteLine("3 - Done");
+            Console.Write("Choice: ");
 
-        IBase burger = new BurgerBuilder("Cheeseburger")
-            .Bun("sesame", 300)
-            .AddLayer("beef patty", 900)
-            .AddLayer("cheddar", 200)
-            .AddLayer("lettuce", 100)
-            .Build();
-        order.Items.Add(burger);
-        Console.WriteLine($"Added burger: {burger.Name} ({burger.Price})");
+            string? choice = Console.ReadLine()?.Trim();
+
+            if (choice == "1")
+            {
+                AddDrink(order);
+                break;
+            }
+            if (choice == "2")
+            {
+                AddBurger(order);
+                break;
+            }
+            if (choice == "3")
+                break;
+            Console.WriteLine("Please enter 1, 2, or 3.");
+        }
 
         Console.WriteLine($"Total: {order.Price}");
 
@@ -32,6 +44,12 @@ public static class OrderService
         Console.WriteLine($"Order {order.Name} closed with {order.Items.Count} items, total {order.Price}.");
         return order;
     }
+    private static void AddDrink(Order order) =>
+        throw new NotImplementedException("Ordering a drink is not implemented yet.");
+
+    private static void AddBurger(Order order) =>
+        throw new NotImplementedException("Ordering a burger is not implemented yet.");
+
     public static void ViewOrders(List<Order> orders)
     {
         if (orders.Count == 0)
