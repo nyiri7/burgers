@@ -17,6 +17,18 @@ public static class InputService
         return GetInput(options.Select(option => option.Name).ToList());
     }
 
+    // true = yes, false = no (or Done), null = cancel
+    public static bool? AskYesNo(string question)
+    {
+        Console.WriteLine(question);
+        List<string> options = new List<string> { "Yes", "No" };
+        int choice = GetInput(options);
+
+        if (choice == options.Count + 1)
+            return null;
+        return choice == 0;
+    }
+
     public static int GetInput(List<string> options)
     {
         PrintOptions(options);
