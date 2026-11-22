@@ -1,4 +1,3 @@
-using burgers.Entities;
 
 public class Order : IBase
 {

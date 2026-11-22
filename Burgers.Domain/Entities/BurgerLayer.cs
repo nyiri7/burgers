@@ -1,4 +1,4 @@
-using burgers.Entities;
+namespace Burgers.Domain.Burger;
 
 public class BurgerLayer : IBase
 {

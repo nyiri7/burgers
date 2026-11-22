@@ -1,4 +1,4 @@
-namespace burgers.Entities;
+namespace Burgers.Domain.Drink;
 
 public abstract class DrinkDecorator : IBase
 {

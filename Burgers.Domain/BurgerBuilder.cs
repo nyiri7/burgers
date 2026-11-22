@@ -1,4 +1,3 @@
-using burgers.Entities;
 class BurgerBuilder
 {
     private readonly Burger burger;
