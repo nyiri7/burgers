@@ -6,22 +6,49 @@ using Burgers.Domain.Burgers;
 using Burgers.Domain.Drinks;
 
 List<Order> orders = new List<Order>();
+int nextNumber = 1;
 
 while (true)
 {
     Console.WriteLine();
-    int choice = InputService.GetInput(new List<string> { "Orders", "New order" });
+    int choice = InputService.GetInput(new List<string> { "Orders", "New order", "Cancel order" });
 
     if (choice == 0)
         OrderService.ViewOrders(orders);
     else if (choice == 1)
     {
-        Order? order = NewOrder(orders.Count + 1);
+        Order? order = NewOrder(nextNumber);
         if (order != null)
+        {
             orders.Add(order);
+            nextNumber++;
+        }
     }
+    else if (choice == 2)
+        CancelOrder();
     else
         break;
+}
+
+void CancelOrder()
+{
+    if (orders.Count == 0)
+    {
+        Console.WriteLine("There are no orders yet.");
+        return;
+    }
+
+    Console.WriteLine("Which order do you want to cancel?");
+    int choice = InputService.GetInput(orders.Select(order => $"{order.Name} - {order.State} - {order.Price}").ToList());
+    if (choice >= orders.Count)
+    {
+        Console.WriteLine("Nothing was cancelled.");
+        return;
+    }
+
+    Order removed = orders[choice];
+    orders.RemoveAt(choice);
+    Console.WriteLine($"Order {removed.Name} cancelled.");
 }
 
 Order? NewOrder(int number)
