@@ -1,5 +1,4 @@
 namespace Burgers.Console.Services;
-using Burgers.Domain;
 using Burgers.Domain.Orders;
 using Console = System.Console;
 
@@ -14,10 +13,6 @@ public static class OrderService
         }
 
         foreach (Order order in orders)
-        {
-            Console.WriteLine($"{order.Name} - {order.State} - {order.Items.Count} items, total {order.Price}");
-            foreach (IBase item in order.Items)
-                Console.WriteLine($"   {item.Name} ({item.Price})");
-        }
+            Console.WriteLine($"{order.Name} - {order.State} - {order.Price}");
     }
 }
