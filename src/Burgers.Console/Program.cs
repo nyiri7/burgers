@@ -11,7 +11,7 @@ int nextNumber = 1;
 while (true)
 {
     Console.WriteLine();
-    int choice = InputService.GetInput(new List<string> { "Orders", "New order", "Cancel order" });
+    int choice = InputService.GetInput(new List<string> { "Orders", "New order", "Cancel order", "Move order to next state" });
 
     if (choice == 0)
         OrderService.ViewOrders(orders);
@@ -26,29 +26,55 @@ while (true)
     }
     else if (choice == 2)
         CancelOrder();
+    else if (choice == 3)
+        NextState();
     else
         break;
 }
 
+void NextState()
+{
+    List<Order> movable = orders.Where(order => order.State is NewState or InProgressState or DoneState).ToList();
+    if (movable.Count == 0)
+    {
+        Console.WriteLine("There are no orders that can move to the next state.");
+        return;
+    }
+
+    Console.WriteLine("Which order do you want to move?");
+    int choice = InputService.GetInput(movable.Select(order => $"{order.Name} - {order.State} - {order.Price}").ToList());
+    if (choice >= movable.Count)
+    {
+        Console.WriteLine("Nothing was moved.");
+        return;
+    }
+
+    Order order = movable[choice];
+    string before = order.State.Name;
+    order.Next();
+    Console.WriteLine($"Order {order.Name}: {before} -> {order.State}");
+}
+
 void CancelOrder()
 {
-    if (orders.Count == 0)
+    List<Order> newOrders = orders.Where(order => order.State is NewState).ToList();
+    if (newOrders.Count == 0)
     {
-        Console.WriteLine("There are no orders yet.");
+        Console.WriteLine("There are no new orders to cancel.");
         return;
     }
 
     Console.WriteLine("Which order do you want to cancel?");
-    int choice = InputService.GetInput(orders.Select(order => $"{order.Name} - {order.State} - {order.Price}").ToList());
-    if (choice >= orders.Count)
+    int choice = InputService.GetInput(newOrders.Select(order => $"{order.Name} - {order.State} - {order.Price}").ToList());
+    if (choice >= newOrders.Count)
     {
         Console.WriteLine("Nothing was cancelled.");
         return;
     }
 
-    Order removed = orders[choice];
-    orders.RemoveAt(choice);
-    Console.WriteLine($"Order {removed.Name} cancelled.");
+    Order cancelled = newOrders[choice];
+    cancelled.Cancel();
+    Console.WriteLine($"Order {cancelled.Name} is now {cancelled.State}.");
 }
 
 Order? NewOrder(int number)
