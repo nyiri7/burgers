@@ -4,29 +4,17 @@ using Burgers.Domain.Drinks;
 
 public class DrinkRepository
 {
-    private readonly List<Drink> drinks = new List<Drink>
+    private readonly List<IBase> drinks = new List<IBase>
     {
-        new Drink("cola", 500, true),
-        new Drink("lemonade", 450, true),
-        new Drink("orange juice", 550, false),
-        new Drink("iced tea", 400, true),
-        new Drink("water", 250, false)
+        new Ice(new Drink("cola", 500)),
+        new Ice(new Drink("lemonade", 450)),
+        new Drink("orange juice", 550),
+        new Ice(new Drink("iced tea", 400)),
+        new Drink("water", 250)
     };
 
     public List<IBase> GetDrinks()
     {
-        List<IBase> result = new List<IBase>();
-
-        foreach (Drink drink in drinks)
-        {
-            IBase decorated = drink;
-
-            if (drink.RequiresIce)
-                decorated = new Ice(decorated);
-
-            result.Add(decorated);
-        }
-
-        return result;
+        return new List<IBase>(drinks);
     }
 }
