@@ -20,16 +20,5 @@ public class BurgerBuilder
         return this;
     }
 
-    private BurgerBuilder RemoveLayer(string name, int price)
-    {
-        var layer = burger.Layers.FirstOrDefault(l => l.Name == name);
-        if (layer != null)
-        {
-            burger.Layers.Remove(layer);
-            burger.Price -= price;
-        }
-        return this;
-    }
-
     public Burger Build() => burger;
 }
